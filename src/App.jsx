@@ -9,7 +9,7 @@ function App() {
     let displayStudents;
 //useStates
     const [students,setStudents] = useState([
-        { name: "Manikam", marks: 38 },
+        { name: "Manikam", marks: 39 },
         { name: "Vilasni", marks: 40 },
         { name: "Radesh", marks: 16 },
         { name: "Shakeel", marks: 23 },
