@@ -1,184 +1,291 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
-
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+:root {
+  --bg-body: #F5F5F7;
+  --bg-card: #FFFFFF;
+  --text-primary: #1D1D1F;
+  --text-secondary: #86868B;
+  --accent-blue: #007AFF;
+  --accent-blue-hover: #0071E3;
+  --accent-green: #34C759;
+  --accent-red: #FF3B30;
+  
+  --radius-l: 22px;
+  --radius-m: 14px;
+  --radius-s: 8px;
+  --radius-pill: 999px;
+  
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow-focus-ring: 0 0 0 4px rgba(0, 122, 255, 0.15);
+  
+  --transition-fast: 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-bounce: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.buttonContainer{
-    margin: 25px 0px 0px 0px;
-    text-align: center;
-}
-.btn{
-    cursor: pointer;
-    margin: 15px;
-    padding: 12px 24px;
-    font-family: 'Poppins', sans-serif;
-    border: none;
-    font-size: 15px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-    border-radius: 9999px;
-    font-weight: 550;
+* {
+  box-sizing: border-box;
 }
 
-.allbtn{
-    background-color: #3B82F6;
-    color: white;
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-body);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--text-primary);
 }
 
-.allbtn:hover{
-    background-color: #2563EB;
+.Header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2rem 1rem 0;
 }
 
-.btn:active{
-    transform: scale(0.98);
+.headerText {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  margin: 0;
+  background: linear-gradient(135deg, #1D1D1F 0%, #434344 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.passbtn{
-background-color: #10B981;
-color: white;
+.subText {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-top: 0.8rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
-.passbtn:hover{
-background-color: #059669;
+.Container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
 }
 
-.failbtn{
-background-color: #EF4444;
+.buttonContainer {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: var(--radius-pill);
+  width: fit-content;
+  margin: 0 auto;
+  box-shadow: var(--shadow-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
-.failbtn:hover{
-background-color: #DC2626;
+.btn {
+  border: none;
+  padding: 0.7rem 1.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+  position: relative;
+  overflow: hidden;
 }
+
+.btn:hover {
+  color: var(--text-primary);
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.allbtn:active, .allbtn:focus { background-color: var(--text-primary); color: white; }
+.passbtn:active, .passbtn:focus { background-color: var(--accent-green); color: white; }
+.failbtn:active, .failbtn:focus { background-color: var(--accent-red); color: white; }
 
 .inputContainer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    background: rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 2rem 2.5rem;
-    border-radius: 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-    width: fit-content;
-    margin: 3rem auto;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    transition: all 0.4s ease;
+  background: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  border: 1px solid rgba(0, 0, 0, 0.02);
 }
 
-.inputContainer:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+.nameDiv, .markDiv {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 220px;
 }
 
-.nameDiv,
-.markDiv,
+.studentName, .studentMark {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+.studentNameInput, .studentMarkInput {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-m);
+  border: 1px solid #E5E5EA;
+  background-color: #FAFAFC;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.studentNameInput:focus, .studentMarkInput:focus {
+  border-color: var(--accent-blue);
+  background-color: white;
+  box-shadow: var(--shadow-focus-ring);
+  transform: translateY(-1px);
+}
+
 .addBtnDiv {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+  flex-shrink: 0;
 }
 
-.studentName,
-.studentMark {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #222;
-    letter-spacing: 0.3px;
-    margin-bottom: 0.5rem;
-}
-
-/* ✨ Input fields */
-.studentNameInput,
-.studentMarkInput {
-    width: 220px;
-    padding: 12px 14px;
-    border: 1.5px solid rgba(0, 0, 0, 0.15);
-    border-radius: 10px;
-    font-size: 1rem;
-    color: #222;
-    background: rgba(255, 255, 255, 0.7);
-    outline: none;
-    transition: all 0.3s ease;
-}
-
-.studentNameInput:focus,
-.studentMarkInput:focus {
-    border-color: #007aff;
-    box-shadow: 0 0 8px rgba(0, 122, 255, 0.4);
-    background: #fff;
-}
-
-/* 🎨 Button styling */
 .addbtn {
-    margin-top: 1.8rem;
-    background: linear-gradient(135deg, #0078ff, #00d4ff);
-    color: #fff;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 1rem;
-    letter-spacing: 0.5px;
-    box-shadow: 0 4px 12px rgba(0, 120, 255, 0.3);
-    transition: all 0.3s ease;
+  background-color: var(--accent-blue);
+  color: white;
+  border: none;
+  padding: 0 2.5rem;
+  height: 54px;
+  border-radius: var(--radius-m);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-bounce);
+  box-shadow: 0 4px 10px rgba(0, 122, 255, 0.2);
 }
 
 .addbtn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 120, 255, 0.4);
+  background-color: var(--accent-blue-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 122, 255, 0.3);
 }
 
 .addbtn:active {
-    transform: translateY(0);
-    box-shadow: 0 3px 8px rgba(0, 120, 255, 0.3);
+  transform: scale(0.96);
 }
 
-/* 🌤 Optional background setup (for whole page aesthetic) */
-body {
-    background: linear-gradient(135deg, #e0f7ff, #f9f9f9);
-    font-family: "Poppins", sans-serif;
-    color: #222;
+.displayContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-top: 1rem;
 }
 
-
-.displayContainer{
-    margin: 30px 150px;
-    padding: 10px;
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-.StudentContainer{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 35px;
-    font-family: 'Poppins', sans-serif;
-    margin-bottom: 20px;
-    border-radius: 20px;
-    text-align: center;
-    transition: transform 0.3s ease-in-out;
+.StudentContainer {
+  padding: 2rem 1.5rem;
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: 1px solid rgba(0,0,0,0.04);
+  animation: slideUpFade 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
-.StudentContainer:hover{
-    cursor: pointer;
-    transform: translateY(-6px);
+.StudentContainer:nth-child(1) { animation-delay: 0.05s; }
+.StudentContainer:nth-child(2) { animation-delay: 0.1s; }
+.StudentContainer:nth-child(3) { animation-delay: 0.15s; }
+.StudentContainer:nth-child(4) { animation-delay: 0.2s; }
+.StudentContainer:nth-child(5) { animation-delay: 0.25s; }
+
+.StudentContainer:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
 }
 
 .name {
-    text-align: left;
-    width: 100%;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.02em;
 }
 
 .marks {
-    text-align: center;
-    width: 100%;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  opacity: 0.8;
+  margin: 0 0 1.5rem 0;
+  background: rgba(255, 255, 255, 0.4);
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(4px);
 }
 
-h3:last-child {
-    text-align: right;
+.passText, .failText {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0;
+  padding: 0.6rem 0;
+  border-radius: var(--radius-s);
+  background-color: #FFFFFF;
+  width: 100%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.passText { color: #047857; }
+.failText { color: #B91C1C; }
+
+@media (max-width: 768px) {
+  .Header { padding: 1rem 1rem 0; margin-bottom: 2rem; }
+  .headerText { font-size: 2.2rem; }
+  .Container { padding: 0 1rem 3rem; gap: 2rem; }
+  
+  .inputContainer {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.5rem;
+    gap: 1.2rem;
+  }
+  
+  .addbtn { width: 100%; margin-top: 0.5rem; }
+  
+  .buttonContainer {
     width: 100%;
+    justify-content: space-between;
+  }
+  
+  .btn { padding: 0.7rem 1rem; flex: 1; }
 }

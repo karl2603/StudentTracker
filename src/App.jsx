@@ -5,10 +5,10 @@ import Header from "./header.jsx";
 
 
 function App() {
-//array
+    //array
     let displayStudents;
-//useStates
-    const [students,setStudents] = useState([
+    //useStates
+    const [students, setStudents] = useState([
         { name: "Manikam", marks: 39 },
         { name: "Vilasni", marks: 40 },
         { name: "Radesh", marks: 16 },
@@ -20,12 +20,12 @@ function App() {
         { name: "Rupashree", marks: 46 },
         { name: "Vishwha", marks: 20 }
     ])
-//Filter
+    //Filter
     const [filter, setFilter] = useState("All")
-//User Input
-    const [name,setName] = useState("")
-    const [mark,setMark] = useState("")
-//filter functions
+    //User Input
+    const [name, setName] = useState("")
+    const [mark, setMark] = useState("")
+    //filter functions
     function allStudents() {
         setFilter("All")
     }
@@ -37,25 +37,30 @@ function App() {
     function failedStudents() {
         setFilter("Fail")
     }
-//userInput
-    function addName(event){
+    //userInput
+    function addName(event) {
         setName(event.target.value)
     }
 
-    function addMark(event){
+    function addMark(event) {
         setMark(event.target.value)
     }
-//addUserInput
+    //addUserInput
     function addStudents() {
-      let newStudent = {
-        id : Date.now(),
-        name : name,
-        marks : Number(mark)
-      }
-      console.log(newStudent)
-      setStudents([...students, newStudent])
-      setName("")
-      setMark("")
+        let newStudent = {
+            id: Date.now(),
+            name: name,
+            marks: Number(mark)
+        }
+        if (!name || !marks) {
+            alert("Fill student details");
+            return;
+        }
+
+        console.log(newStudent)
+        setStudents([...students, newStudent])
+        setName("")
+        setMark("")
     }
 
     if (filter === "All") {
